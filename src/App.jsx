@@ -1,4 +1,3 @@
-import { SkillFilterProvider } from './context/SkillFilterContext'
 import Nav from './components/Nav'
 import CommandMenu from './components/CommandMenu'
 import Hero from './components/Hero'
