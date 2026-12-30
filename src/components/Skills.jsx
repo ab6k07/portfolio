@@ -6,11 +6,7 @@ import {
   SKILL_TO_PROJECTS,
 } from '../data/skills'
 import { cn } from '../lib/utils'
-
-const CHIP_VARIANTS = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-}
+import ScrollReveal from './ScrollReveal'
 
 const GROUP_VARIANTS = {
   hidden: { opacity: 0 },
@@ -30,48 +26,51 @@ export default function Skills() {
     : []
 
   const toggleSkill = (skill) => {
-    setActiveSkill(activeSkill === skill ? null : skill)
+    setActiveSkill((current) => (current === skill ? null : skill))
   }
 
   return (
-    <section id="skills" className="relative min-h-[70vh] scroll-mt-24 px-6 py-24">
-      <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Skills</h2>
-            <p className="mt-3 text-muted-foreground">
-              Grouped by category. Click a skill to see which projects use it.
-            </p>
-          </div>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-2"
-          >
+    <section id="skills" className="relative min-h-[85vh] scroll-mt-24 px-6 py-24 overflow-hidden">
+      <div className="absolute inset-0 -z-10 grid-bg" />
+
+      <div className="max-w-6xl mx-auto">
+        <ScrollReveal className="mb-2">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-14">
+            <div>
+              <div className="flex items-end gap-4 mb-4">
+                <span className="h-1 w-12 rounded-full bg-primary" />
+                <h2 className="text-4xl md:text-6xl font-bold tracking-tight">Skills</h2>
+              </div>
+              <p className="text-muted-foreground max-w-md">
+                Grouped by category. Click any skill to see which projects use
+                it — click again to clear.
+              </p>
+            </div>
             {activeSkill && (
               <button
                 onClick={clearFilter}
-                className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary"
+                className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary data-[state=open]:bg-secondary"
+                data-state={activeSkill ? 'open' : 'closed'}
                 aria-label={`Clear ${activeSkill} filter`}
               >
-                <span className="text-muted-foreground">Clear filter</span>
+                Clear filter
               </button>
             )}
-          </motion.div>
-        </div>
+          </div>
+        </ScrollReveal>
 
         <motion.div
           variants={GROUP_VARIANTS}
           initial="hidden"
           animate="visible"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-16"
         >
           {SKILL_GROUPS.map((group) => (
             <div
               key={group.title}
-              className="rounded-xl border border-border bg-card p-5 shadow-sm hover:shadow-md transition-all"
+              className="rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-md"
             >
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-5">
                 {group.title}
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -112,37 +111,51 @@ export default function Skills() {
         </motion.div>
 
         {activeSkill && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            className="mt-12 rounded-xl border border-border bg-card p-6 shadow-sm"
-          >
-            <div className="flex items-start gap-3">
-              <span
-                className="shrink-0 rounded-lg border border-primary bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary"
-              >
-                {activeSkill}
-              </span>
-              <div>
-                <p className="text-sm font-medium text-foreground mb-1">
-                  Projects that use {activeSkill}
-                </p>
-                <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5">
-                  {activeProjects.length ? (
-                    activeProjects.map((p) => (
-                      <li key={p.id}>
-                        {p.name}{' '}
-                        <span className="text-xs text-muted-foreground">— {p.status}</span>
-                      </li>
-                    ))
-                  ) : (
-                    <li>No published projects yet.</li>
-                  )}
-                </ul>
+          <ScrollReveal>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+            >
+              <div className="flex items-start gap-3 mb-4">
+                <span
+                  className="shrink-0 rounded-lg border border-primary bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary"
+                >
+                  {activeSkill}
+                </span>
+                <div>
+                  <p className="text-sm font-medium text-foreground mb-1">
+                    Projects using {activeSkill}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {activeProjects.length} project{activeProjects.length !== 1 ? 's' : ''}
+                  </p>
+                </div>
               </div>
-            </div>
-          </motion.div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {activeProjects.length ? (
+                  activeProjects.map((p) => (
+                    <div
+                      key={p.id}
+                      className="rounded-xl border border-border bg-background p-4 flex flex-col"
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <p className="text-sm font-medium text-foreground">{p.name}</p>
+                        <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
+                          {p.status}
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {p.link ? 'Published on GitHub' : 'Local build — no public repository'}
+                      </p>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground">No published projects use this skill yet.</p>
+                )}
+              </div>
+            </motion.div>
+          </ScrollReveal>
         )}
       </div>
     </section>

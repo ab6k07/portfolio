@@ -1,28 +1,40 @@
-import Nav from './components/Nav'
-import CommandMenu from './components/CommandMenu'
-import Hero from './components/Hero'
+import LeftColumn from './components/LeftColumn'
 import About from './components/About'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
 import Experience from './components/Experience'
+import Projects from './components/Projects'
 import Education from './components/Education'
 import Contact from './components/Contact'
+import ResumeLink from './components/ResumeLink'
+import CursorGlow from './components/CursorGlow'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-300 selection:bg-primary selection:text-primary-foreground">
-      <Nav />
-      <CommandMenu />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Education />
-      <Contact />
-      <footer className="border-t border-border bg-secondary/50 px-6 py-12 text-center text-sm text-muted-foreground">
-        &copy; {new Date().getFullYear()} Abhishek Maurya. Built with React + Vite + framer-motion.
-      </footer>
+    <div className="min-h-screen bg-background text-foreground selection:bg-accent selection:text-slate-900">
+      <CursorGlow />
+
+      {/* Desktop: two columns */}
+      <div className="hidden md:flex two-col">
+        <LeftColumn />
+        <div className="right-col">
+          <About />
+          <Experience />
+          <Projects />
+          <Education />
+          <Contact />
+          <ResumeLink />
+        </div>
+      </div>
+
+      {/* Mobile: single column */}
+      <div className="md:hidden flex flex-col px-6 py-4">
+        <LeftColumn />
+        <About />
+        <Experience />
+        <Projects />
+        <Education />
+        <Contact />
+        <ResumeLink />
+      </div>
     </div>
   )
 }

@@ -1,26 +1,30 @@
-import { useState, useEffect, useRef } from 'react'
-import { useTheme } from '../context/ThemeContext'
-import ThemeToggle from './ThemeToggle'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { cn } from '../lib/utils'
-import { Menu, X } from 'lucide-react'
 
 const LINKS = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'about', label: 'About', number: '01' },
+  { id: 'experience', label: 'Experience', number: '02' },
+  { id: 'projects', label: 'Projects', number: '03' },
+  { id: 'education', label: 'Education', number: '04' },
+  { id: 'contact', label: 'Contact', number: '05' },
 ]
 
 export default function Nav() {
-  const { toggle } = useTheme()
   const [active, setActive] = useState('hero')
+  const [scrolled, setScrolled] = useState(false)
+  const [direction, setDirection] = useState('up')
+  const lastY = useRef(0)
   const [open, setOpen] = useState(false)
+  const raf = useRef(null)
 
-  useEffect(() => {
-    const onScroll = () => {
+  const onScroll = useCallback(() => {
+    if (raf.current) return
+    raf.current = requestAnimationFrame(() => {
+      const y = window.scrollY
+      setDirection(y > lastY.current ? 'down' : 'up')
+      lastY.current = y
+      setScrolled(y > 0)
+
       let current = 'hero'
       for (const { id } of LINKS) {
         const el = document.getElementById(id)
@@ -32,59 +36,86 @@ export default function Nav() {
         }
       }
       setActive(current)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
+      raf.current = null
+    })
   }, [])
 
+  useEffect(() => {
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (raf.current) cancelAnimationFrame(raf.current)
+    }
+  }, [onScroll])
+
+  const hidden = scrolled && direction === 'down'
+
   return (
-    <nav className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-sm supports-[backdrop-blur]:bg-background/60 transition-colors">
-      <div className="flex items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-xl bg-primary flex items-center justify-center text-primary-foreground text-sm font-bold">AM</div>
-          <span className="font-semibold tracking-tight text-lg">Abhishek Maurya</span>
-        </div>
-        <div className="hidden md:flex items-center gap-6">
-          {LINKS.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={() => setOpen(false)}
-              className={cn(
-                'text-sm font-medium transition-colors hover:text-primary',
-                active === link.id ? 'text-primary' : 'text-muted-foreground',
-              )}
-              aria-current={active === link.id ? 'page' : undefined}
-            >
-              {link.label}
-            </a>
-          ))}
-          <ThemeToggle />
-        </div>
-        <div className="md:hidden flex items-center gap-2">
-          <button
-            onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            className="rounded-lg p-2 text-muted-foreground hover:bg-secondary"
+    <>
+      <nav
+        className={cn(
+          'fixed top-0 left-0 right-0 z-40 px-6 py-3 transition-transform duration-300 ease-out',
+          hidden ? '-translate-y-full' : 'translate-y-0',
+        )}
+      >
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
+          <div
+            className="flex items-center gap-2"
+            data-cursor-hover
+            aria-label="Home"
           >
-            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-          </button>
-          <ThemeToggle />
+            <span className="font-mono font-bold text-xs tracking-wider text-primary">am</span>
+            <span className="font-semibold text-sm tracking-tight">Abhishek Maurya</span>
+          </div>
+          <div className="hidden md:flex items-center gap-8 text-xs font-mono font-bold tracking-wider uppercase">
+            {LINKS.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  'transition-colors',
+                  active === link.id ? 'text-primary' : 'text-muted-foreground',
+                )}
+                aria-current={active === link.id ? 'page' : undefined}
+              >
+                {link.number} {link.label}
+              </a>
+            ))}
+          </div>
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href="/abhishek-maurya-resume.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline text-xs px-4 py-2"
+              aria-label="Download resume"
+            >
+              Resume
+            </a>
+          </div>
         </div>
-      </div>
+      </nav>
+
       {open && (
-        <div className="md:hidden absolute left-0 right-0 top-full border-t border-border bg-background px-6 py-4 space-y-2">
+        <div className="md:hidden fixed inset-0 z-50 bg-background/95 backdrop-blur-sm px-6 py-6">
+          <button
+            onClick={() => setOpen(false)}
+            className="text-right mb-6 text-xs font-mono font-bold tracking-wider uppercase text-muted-foreground hover:text-primary"
+            aria-label="Close menu"
+          >
+            close
+          </button>
           {LINKS.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               onClick={() => setOpen(false)}
               className={cn(
-                'block text-sm font-medium py-2 px-3 rounded-lg transition-colors',
-                active === link.id
-                  ? 'bg-accent text-accent-foreground'
-                  : 'text-muted-foreground hover:bg-secondary',
+                'block py-3 text-lg font-bold transition-colors border-b border-border/50',
+                active === link.id ? 'text-primary' : 'text-foreground',
               )}
               aria-current={active === link.id ? 'page' : undefined}
             >
@@ -93,6 +124,6 @@ export default function Nav() {
           ))}
         </div>
       )}
-    </nav>
+    </>
   )
 }

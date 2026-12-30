@@ -1,98 +1,91 @@
-import { motion } from 'framer-motion'
-import { Mail, ExternalLink } from 'lucide-react'
+import { useState } from 'react'
+import { AtSign } from 'lucide-react'
 
-const ITEM_VARIANTS = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
-
-const CONTACTS = [
-  {
-    label: 'Email',
-    href: 'mailto:abhishekrmaurya0728@gmail.com',
-    icon: <Mail className="h-5 w-5" aria-hidden="true" />,
-    text: 'abhishekrmaurya0728@gmail.com',
-    note: 'No phone number is published on this site.',
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com/in/abhishek-maurya-9201b52b4',
-    icon: <ExternalLink className="h-5 w-5" aria-hidden="true" />,
-    text: 'linkedin.com/in/abhishek-maurya-9201b52b4',
-    note: 'Opens in a new tab.',
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/ab6k07',
-    icon: <ExternalLink className="h-5 w-5" aria-hidden="true" />,
-    text: 'github.com/ab6k07',
-    note: 'Opens in a new tab.',
-  },
-]
+const EMAIL = 'abhishekrmaurya0728@gmail.com'
 
 export default function Contact() {
-  return (
-    <section id="contact" className="relative min-h-[70vh] scroll-mt-24 px-6 py-24">
-      <div className="max-w-3xl mx-auto">
-        <div className="flex flex-col items-center text-center mb-12">
-          <motion.h2
-            variants={ITEM_VARIANTS}
-            initial="hidden"
-            animate="visible"
-            className="text-3xl md:text-5xl font-bold tracking-tight"
-          >
-            Get in touch
-          </motion.h2>
-          <motion.p
-            variants={ITEM_VARIANTS}
-            initial="hidden"
-            animate="visible"
-            style={{ transitionDelay: '80ms' }}
-            className="mt-4 text-muted-foreground max-w-md"
-          >
-            Open to software engineering internship opportunities. Reach out via
-            email, LinkedIn or GitHub.
-          </motion.p>
-        </div>
+  const [status, setStatus] = useState(null)
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {CONTACTS.map((c, i) => (
-            <motion.div
-              key={c.label}
-              variants={ITEM_VARIANTS}
-              initial="hidden"
-              animate="visible"
-              style={{ transitionDelay: `${(i + 1) * 100}ms` }}
-              className="rounded-xl border border-border bg-card p-6 text-center hover:shadow-lg transition-all"
-            >
-              <div
-                className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary mb-4"
-              >
-                {c.icon}
-              </div>
-              <p className="font-medium text-foreground">{c.label}</p>
-              {c.href.startsWith('mailto') ? (
-                <a
-                  href={c.href}
-                  className="mt-2 text-sm text-primary underline underline-offset-4"
-                >
-                  {c.text}
-                </a>
-              ) : (
-                <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 mt-2 text-sm text-primary underline underline-offset-4"
-                >
-                  {c.text}
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
-              <p className="mt-3 text-[11px] text-muted-foreground">{c.note}</p>
-            </motion.div>
-          ))}
+  const handleChange = (key) => (e) => setFormData((p) => ({ ...p, [key]: e.target.value }))
+
+  const submit = async (e) => {
+    e.preventDefault()
+    setStatus('error')
+    setTimeout(() => setStatus(null), 3000)
+  }
+
+  return (
+    <section id="contact" className="relative">
+      <div className="section-head mb-3">
+        <h2>Contact</h2>
+        <p>
+          Open to software engineering internship opportunities. Reach out via
+          email, LinkedIn or GitHub.
+        </p>
+      </div>
+
+      <form onSubmit={submit} className="text-left max-w-md space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label className="block text-xs font-medium mb-1 text-muted uppercase tracking-wider">
+              Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              required
+              value={formData.name}
+              onChange={handleChange('name')}
+              className="w-full rounded border border-border bg-transparent px-3 py-2 text-sm focus:border-accent focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium mb-1 text-muted uppercase tracking-wider">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              value={formData.email}
+              onChange={handleChange('email')}
+              className="w-full rounded border border-border bg-transparent px-3 py-2 text-sm focus:border-accent focus:outline-none"
+            />
+          </div>
         </div>
+        <div>
+          <label className="block text-xs font-medium mb-1 text-muted uppercase tracking-wider">
+            Message
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            value={formData.message}
+            onChange={handleChange('message')}
+            rows="4"
+            className="w-full rounded border border-border bg-transparent px-3 py-2 text-sm focus:border-accent focus:outline-none"
+          />
+        </div>
+        <button
+          type="submit"
+          className="rounded border border-accent bg-accent text-accent-foreground text-sm font-medium py-2 px-4 hover:bg-accent/90 transition-colors"
+        >
+          Send message
+        </button>
+        {status === 'error' && (
+          <p className="text-xs text-red-400 text-center">
+            The contact form is not configured yet — please email me directly
+            instead.
+          </p>
+        )}
+      </form>
+
+      <div className="mt-4 flex items-center gap-2">
+        <AtSign className="h-5 w-5 text-accent" aria-hidden="true" />
+        <span className="text-lg font-bold text-foreground">{EMAIL}</span>
       </div>
     </section>
   )
