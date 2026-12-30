@@ -17,7 +17,7 @@ const CONTACTS = [
   {
     label: 'LinkedIn',
     href: 'https://linkedin.com/in/abhishek-maurya-9201b52b4',
-    icon: <Link className="h-5 w-5" aria-hidden="true" />,
+    icon: <ExternalLink className="h-5 w-5" aria-hidden="true" />,
     text: 'linkedin.com/in/abhishek-maurya-9201b52b4',
     note: 'Opens in a new tab.',
   },
