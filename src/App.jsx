@@ -6,6 +6,7 @@ import Education from './components/Education'
 import Contact from './components/Contact'
 import ResumeLink from './components/ResumeLink'
 import CursorGlow from './components/CursorGlow'
+import VerticalEmail from './components/VerticalEmail'
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
           <Education />
           <Contact />
           <ResumeLink />
+          <VerticalEmail />
         </div>
       </div>
 

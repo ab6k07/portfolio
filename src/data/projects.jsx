@@ -21,7 +21,7 @@ export const PROJECT_CASE_STUDIES = {
       'I built CloudLens as a framework rather than a single script: provider adapters fetch and normalize resources/costs into a common schema, a rules engine detects waste and estimates savings, and a budget engine tracks month-to-date spend. Both the CLI and the Streamlit dashboard are thin consumers of the same public API — neither contains business logic. It runs offline in demo mode (sample data, no credentials) and can connect to a real AWS account in strictly read-only mode.',
     result:
       'Multi-cloud cost and resource visibility in a single framework, with waste detection and savings estimates.',
-    tech: ['Python', 'FastAPI', 'REST APIs', 'SQLite', 'Microsoft Azure', 'AWS', 'Docker', 'Git', 'GitHub'],
+    tech: ['Python', 'Streamlit', 'REST APIs', 'SQLAlchemy', 'Microsoft Azure', 'AWS', 'Docker', 'Git', 'GitHub'],
     challenges: [
       'Normalizing each provider’s native resource-type/state strings into one common vocabulary.',
       'Azure and GCP billing are CSV-driven with column names that vary by export format, so mapping had to be explicit and configurable.',
@@ -144,7 +144,7 @@ export const PROJECT_CASE_STUDIES = {
     name: 'CollegeCompass',
     status: 'Published (team of three)',
     link: 'https://github.com/Shreyas4722/college-compass-v2',
-    role: 'Team of three — I built all features',
+    role: 'Co-developed in a team of three',
     oneLiner:
       'Campus map, walking directions, schools and faculty directory for Alliance University’s Central Campus.',
     problem:

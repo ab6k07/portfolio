@@ -1,6 +1,14 @@
-import { useEffect, useRef, useCallback } from 'react'
+import React, { Suspense, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Code2 } from 'lucide-react'
+
+const CloudLensDemo = React.lazy(() => import('./demos/CloudLensDemo'))
+const CloudFitDemo = React.lazy(() => import('./demos/CloudFitDemo'))
+const CollegeCompassDemo = React.lazy(() => import('./demos/CollegeCompassDemo'))
+const CivicResolveDemo = React.lazy(() => import('./demos/CivicResolveDemo'))
+const DwelloDemo = React.lazy(() => import('./demos/DwelloDemo'))
+
+const DEMO_PROJECTS = ['cloudlens', 'cloudfit', 'collegecompass', 'civicresolve', 'dwello']
 
 export default function CaseStudy({ project, onClose }) {
   const dialogRef = useRef(null)
@@ -87,6 +95,22 @@ export default function CaseStudy({ project, onClose }) {
                 >
                   View on GitHub <span aria-hidden="true">→</span>
                 </a>
+              </div>
+            )}
+
+            {DEMO_PROJECTS.includes(project.id) && (
+              <div className="mt-6">
+                <Suspense
+                  fallback={
+                    <div className="h-72 rounded-lg border border-slate-700 bg-slate-800/50 animate-pulse" />
+                  }
+                >
+                  {project.id === 'cloudlens' && <CloudLensDemo />}
+                  {project.id === 'cloudfit' && <CloudFitDemo />}
+                  {project.id === 'collegecompass' && <CollegeCompassDemo />}
+                  {project.id === 'civicresolve' && <CivicResolveDemo />}
+                  {project.id === 'dwello' && <DwelloDemo />}
+                </Suspense>
               </div>
             )}
 
