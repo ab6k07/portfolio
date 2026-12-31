@@ -111,7 +111,7 @@ export default function CaseStudy({ project, onClose }) {
                   ))}
                 </div>
                 <h3 className="font-semibold text-foreground mt-4">Challenges</h3>
-                <ul className="text-sm text-muted-foreground leading-relaxed space-y-2 list-disc pl-5">
+                <ul className="text-sm text-muted-foreground leading-relaxed space-y-2 list-triangle pl-5">
                   {project.challenges.map((c, i) => (
                     <li key={i}>{c}</li>
                   ))}

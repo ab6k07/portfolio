@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import SectionTitle from './SectionTitle'
 
 const ITEM_VARIANTS = {
   hidden: { opacity: 0, y: 20 },
@@ -9,6 +10,7 @@ export default function About() {
   return (
     <section id="about" className="relative min-h-[70vh] scroll-mt-24 px-6 py-24">
       <div className="max-w-3xl mx-auto">
+        <SectionTitle number="01" title="About" />
         <div className="flex flex-col md:flex-row gap-8 items-center">
           <div className="md:w-1/2">
             <motion.div
@@ -35,7 +37,7 @@ export default function About() {
               className="transition-all duration-300"
               style={{ transitionDelay: '100ms' }}
             >
-              <h2 className="text-2xl font-bold tracking-tight">What I do</h2>
+              <h3 className="text-xl font-bold tracking-tight text-foreground">What I do</h3>
               <p className="mt-2 text-muted-foreground">
                 I build full-stack web applications with React, Node.js and REST
                 APIs, with hands-on experience in cloud fundamentals, LLM
@@ -49,8 +51,8 @@ export default function About() {
               className="transition-all duration-300"
               style={{ transitionDelay: '200ms' }}
             >
-              <h2 className="text-2xl font-bold tracking-tight">What I'm focused on</h2>
-              <ul className="mt-2 space-y-2 text-muted-foreground list-disc pl-5">
+              <h3 className="text-xl font-bold tracking-tight text-foreground">What I'm focused on</h3>
+              <ul className="mt-2 space-y-2 text-muted-foreground list-triangle pl-5">
                 <li>Cloud-native full-stack development</li>
                 <li>Scalable architecture and cost-aware design</li>
                 <li>LLM integration and local AI tooling</li>

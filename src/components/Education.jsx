@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import SectionTitle from './SectionTitle'
 
 const ITEM_VARIANTS = {
   hidden: { opacity: 0, y: 20 },
@@ -46,9 +47,7 @@ export default function Education() {
   return (
     <section id="education" className="relative min-h-[70vh] scroll-mt-24 px-6 py-24">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-12">
-          Education &amp; Certifications
-        </h2>
+        <SectionTitle number="05" title="Education" />
 
         <div className="mb-12">
           <h3 className="text-xl font-bold text-foreground mb-6">Education</h3>

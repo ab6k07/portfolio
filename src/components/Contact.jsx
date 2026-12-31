@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Mail, ExternalLink } from 'lucide-react'
+import SectionTitle from './SectionTitle'
 
 const ITEM_VARIANTS = {
   hidden: { opacity: 0, y: 20 },
@@ -34,26 +35,17 @@ export default function Contact() {
   return (
     <section id="contact" className="relative min-h-[70vh] scroll-mt-24 px-6 py-24">
       <div className="max-w-3xl mx-auto">
-        <div className="flex flex-col items-center text-center mb-12">
-          <motion.h2
-            variants={ITEM_VARIANTS}
-            initial="hidden"
-            animate="visible"
-            className="text-3xl md:text-5xl font-bold tracking-tight"
-          >
-            Get in touch
-          </motion.h2>
-          <motion.p
-            variants={ITEM_VARIANTS}
-            initial="hidden"
-            animate="visible"
-            style={{ transitionDelay: '80ms' }}
-            className="mt-4 text-muted-foreground max-w-md"
-          >
-            Open to software engineering internship opportunities. Reach out via
-            email, LinkedIn or GitHub.
-          </motion.p>
-        </div>
+        <SectionTitle number="06" title="Contact" />
+        <motion.p
+          variants={ITEM_VARIANTS}
+          initial="hidden"
+          animate="visible"
+          style={{ transitionDelay: '80ms' }}
+          className="text-muted-foreground max-w-md"
+        >
+          Open to software engineering internship opportunities. Reach out via
+          email, LinkedIn or GitHub.
+        </motion.p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {CONTACTS.map((c, i) => (

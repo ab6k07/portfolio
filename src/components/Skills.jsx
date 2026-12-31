@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useSkillFilter } from '../context/SkillFilterContext'
+import SectionTitle from './SectionTitle'
 import {
   SKILL_GROUPS,
   PROJECTS,
@@ -38,7 +39,7 @@ export default function Skills() {
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">
           <div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Skills</h2>
+            <SectionTitle number="02" title="Skills" />
             <p className="mt-3 text-muted-foreground">
               Grouped by category. Click a skill to see which projects use it.
             </p>
@@ -128,7 +129,7 @@ export default function Skills() {
                 <p className="text-sm font-medium text-foreground mb-1">
                   Projects that use {activeSkill}
                 </p>
-                <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5">
+                <ul className="text-sm text-muted-foreground space-y-1 list-triangle pl-5">
                   {activeProjects.length ? (
                     activeProjects.map((p) => (
                       <li key={p.id}>
